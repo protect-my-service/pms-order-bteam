@@ -88,9 +88,8 @@ public class OrderService {
         orderRepository.save(order);
 
         for (CartItem cartItem : cartItems) {
-            Product product = productRepository.findByIdWithLock(cartItem.getProduct().getId())
+            Product product = productRepository.findById(cartItem.getProduct().getId())
                     .orElseThrow(() -> new BusinessException(ErrorCode.PRODUCT_NOT_FOUND));
-            entityManager.refresh(product);
 
             if (!product.isAvailable()) {
                 throw new BusinessException(ErrorCode.PRODUCT_NOT_AVAILABLE,
